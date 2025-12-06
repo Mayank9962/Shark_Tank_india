@@ -1,0 +1,102 @@
+app:
+  title: "AI Shark Tank (India)"
+  subtitle: "Multi-Agent Pitch Simulator"
+  disclaimer: true
+  mode_default: serious
+  export_pdf: true
+  debug_mode: false
+
+model:
+  provider: openrouter
+  id: google/gemini-2.5-flash-image-preview
+  temperature: 0.8
+  top_p: 0.9
+  max_tokens: 2000
+  timeout_seconds: 60
+
+rounds:
+  initial: true
+  interrogation: true
+  cross_talk: true
+  offer: true
+  synthesis: true
+  max_token_budget: 15000
+  enable_parallel_sharks: true
+
+sharks:
+  enabled:
+    - aman
+    - peyush
+    - namita
+    - vineeta
+    - anupam
+    - ashneer
+  min_participating: 4
+  max_participating: 6
+
+scoring:
+  weights:
+    scalability: 0.30
+    profitability: 0.30
+    market_fit: 0.25
+    brand_potential: 0.15
+  confidence_threshold: 0.6
+  enable_llm_adjustment: true
+
+valuation:
+  categories:
+    saas:
+      arr_multiple_min: 3.0
+      arr_multiple_max: 8.0
+      gross_margin_threshold: 0.80
+    marketplace:
+      gmv_multiple_min: 1.0
+      gmv_multiple_max: 3.0
+      take_rate_threshold: 0.15
+    d2c:
+      revenue_multiple_min: 1.0
+      revenue_multiple_max: 3.0
+      gross_margin_threshold: 0.60
+    health:
+      regulatory_discount: 0.2
+      timeline_extension: 1.5
+  unit_economics:
+    ltv_cac_ratio_min: 3.0
+    payback_period_max_months: 12
+    gross_margin_min: 0.4
+
+safety:
+  roast_allow_witty: true
+  ban_profanity: true
+  ban_hate: true
+  personal_attacks: false
+  enable_content_filters: true
+  max_input_length: 5000
+  
+pdf:
+  template: "shark_report_template.html"
+  page_size: "A4"
+  margins:
+    top: 20
+    bottom: 20
+    left: 18
+    right: 18
+  embed_images: true
+  include_disclaimer: true
+
+ui:
+  theme: "light"
+  sidebar_debug: false
+  show_token_counts: false
+  enable_regenerate: true
+  max_pitch_length: 2000
+  placeholder_samples:
+    - "AI-powered food delivery platform for college campuses with 15-minute delivery guarantee..."
+    - "Sustainable fashion marketplace connecting eco-conscious consumers with verified green brands..."
+    - "B2B SaaS for inventory management in small retail stores with WhatsApp integration..."
+
+features:
+  enable_joint_offers: true
+  enable_assumptions_tracking: true
+  enable_cross_references: true
+  enable_debug_transcript: false
